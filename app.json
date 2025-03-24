@@ -8,21 +8,37 @@
     "scheme": "myapp",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
-    "ios": {
-      "supportsTablet": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      }
-    },
+
+"android": {
+  "adaptiveIcon": {
+    "foregroundImage": "./assets/images/adaptive-icon.png",
+    "backgroundColor": "#ffffff"
+  },
+  "package": "com.yourname.wackyplacesumnduluth",
+  "config": {
+    "googleMaps": {
+      "apiKey": "GOOGLE_MAPS_API_KEY"
+    }
+  }
+},
+"ios": {
+  "supportsTablet": true,
+  "config": {
+    "googleMapsApiKey": "GOOGLE_MAPS_API_KEY"
+  }
+},
     "web": {
       "bundler": "metro",
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow this app to use your location."
+        }
+      ],
       "expo-router",
       [
         "expo-splash-screen",
